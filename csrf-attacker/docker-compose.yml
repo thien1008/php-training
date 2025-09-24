@@ -1,0 +1,9 @@
+services:
+  attacker:
+    image: nginx:stable-alpine
+    container_name: csrf_attacker_nginx
+    ports:
+      - "9000:80"               # ánh xạ cổng host 9000 -> container 80
+    volumes:
+      - ./:/usr/share/nginx/html:ro   # mount thư mục hiện tại vào nginx (chỉ đọc)
+    restart: unless-stopped
