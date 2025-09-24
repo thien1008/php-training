@@ -1,0 +1,11 @@
+{
+    "name": "myapp/project",
+    "require": {
+        "predis/predis": "^3.2"
+    },
+    "authors": [
+        {
+            "name": "thang"
+        }
+    ]
+}
